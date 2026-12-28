@@ -34,9 +34,9 @@ warnings.filterwarnings('ignore')
 FEATURE_COLS = joblib.load(f'{DIR_PREP}/feature_cols.pkl')
 CONFIG = {
     'A': dict(bench=DIR_BENCH_RND, opt=DIR_OPT_RND, out=DIR_PROT_A, thr='test',
-              title='Protocol A (random split, threshold on test set)'),
+              title='Protocol A and B (random split, threshold on test set)'),
     'B': dict(bench=DIR_BENCH_RND, opt=DIR_OPT_RND, out=DIR_PROT_B, thr='oof',
-              title='Protocol B (random split, threshold from OOF predictions)'),
+              title='Protocol A and B (random split, threshold from OOF predictions)'),
     'C': dict(bench=DIR_BENCH_CHR, opt=DIR_OPT_CHR, out=DIR_PROT_C, thr='oof',
               title='Protocol C (chronological split, threshold from OOF predictions)'),
 }
@@ -152,7 +152,8 @@ for P in protocols:
         ax.text(b.get_width() + top10.max()*0.01, b.get_y()+b.get_height()/2, f'{v:.3f}',
                 va='center', fontsize=9)
     ax.set_xlabel(xlabel)
-    ax.set_title(f'Top 10 features - {MODEL_FINAL} - Protocol {P}', fontweight='bold', fontsize=12)
+    prot_lbl = 'Protocols A and B' if P in ('A', 'B') else f'Protocol {P}'
+    ax.set_title(f'Top 10 features - {MODEL_FINAL} - {prot_lbl}', fontweight='bold', fontsize=12)
     ax.set_xlim(0, 0.27)
     ax.grid(axis='x', alpha=0.3); ax.spines[['top', 'right']].set_visible(False)
     plt.tight_layout()
