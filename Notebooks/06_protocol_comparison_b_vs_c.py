@@ -73,6 +73,8 @@ pd.DataFrame(summ).to_csv(f'{OUT}/table_protocol_delta_summary.csv', index=False
 print(pd.DataFrame(summ).round(3).to_string(index=False))
 
 # Bootstrap CIs for C - B (independent resampling of the two test sets)
+from sklearn.metrics import average_precision_score
+
 def boot_stats(y, proba, pred, idx):
     yt, pr, pd_ = y[idx], proba[idx], pred[idx]
     return (roc_auc_score(yt, pr), matthews_corrcoef(yt, pd_), f1_score(yt, pd_, zero_division=0),
@@ -121,7 +123,7 @@ print(pd.DataFrame(tau_rows).round(3).to_string(index=False))
 fig, ax = plt.subplots(figsize=(7, 6))
 colors = {'A': '#e0645f', 'B': '#eda100', 'C': '#3ea882'}
 styles = {'A': '-', 'B': '--', 'C': '-'}
-for P in 'ABC':
+for P in 'BC':
     m = FINAL[P]
     fpr, tpr, _ = roc_curve(Y[P], PR[P][m]['y_proba'])
     auc = roc_auc_score(Y[P], PR[P][m]['y_proba'])
