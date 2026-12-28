@@ -1,6 +1,6 @@
 # sprint-overrun-prediction
 
-Replication package for sprint-overrun classification study (random vs. chronological split, threshold calibration strategy) 
+Replication package for the study on evaluation protocols for classifying long-resolution GitHub issues.
 How Evaluation Protocols Shape Reported Performance: An Empirical Study of Machine Learning for Classifying Long-Resolution Software Issues
 
 This repository contains the code, processed data, and results supporting the paper: **How Evaluation Protocols Shape Reported Performance: An Empirical Study of Machine Learning for Classifying Long-Resolution Software Issues**.
