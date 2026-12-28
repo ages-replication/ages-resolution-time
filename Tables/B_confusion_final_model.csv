@@ -1,3 +1,0 @@
-Configuration,Threshold,TP,FN,TN,FP
-Baseline,0.5,741,300,1032,635
-Optimised,0.44134671773833567,822,219,1110,557
